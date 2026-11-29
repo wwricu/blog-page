@@ -2,6 +2,8 @@ import SearchPostView from "@/components/SearchPostView"
 import { Metadata } from "next"
 import { redirect } from "next/navigation"
 
+export const dynamic = 'force-dynamic'
+
 const termOf = (keyword: string | string[] | undefined) => ((Array.isArray(keyword) ? keyword[0] : keyword) ?? '').slice(0, 128)
 
 export const generateMetadata = async ({ searchParams }: PageProps<'/search'>): Promise<Metadata> => {

@@ -1,5 +1,7 @@
 import React from "react"
 
+export const dynamic = 'force-dynamic'
+
 export default function NotFound() {
     return (
         <div className='flex-1 flex flex-col w-full max-md:w-full md:w-3xl max-sm:m-1 sm:m-2 md:m-3'>
