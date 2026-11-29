@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
            key: 'Cache-Control',
            value: 'public, s-maxage=3600, stale-while-revalidate=86400',
          },
+         {
+           key: 'CDN-Cache-Control',
+           value: 'public, s-maxage=3600, stale-while-revalidate=86400',
+         },
        ],
      },
    ]
