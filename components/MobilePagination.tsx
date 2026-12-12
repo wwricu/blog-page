@@ -1,6 +1,6 @@
 'use client'
 
-import React, {useEffect, useRef, useState} from "react"
+import {useEffect, useRef, useState} from "react"
 import {ChevronDown} from "lucide-react"
 import {PostPreviewVO} from "@/common/model"
 import {GetAllBlogPosts} from "@/common/api"

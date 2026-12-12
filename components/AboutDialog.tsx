@@ -1,6 +1,6 @@
 'use client'
 
-import React, {useEffect, useRef} from 'react'
+import {useEffect, useRef} from 'react'
 import Link from 'next/link'
 import {Mail, X} from 'lucide-react'
 import {SiteVO} from '@/common/model'

@@ -1,6 +1,5 @@
 import {PostPreviewVO} from '@/common/model'
 import Image from 'next/image'
-import React from 'react'
 import Link from 'next/link'
 import {PostCategory, PostCreateTime, PostTagList} from "@/components/PostMeta"
 

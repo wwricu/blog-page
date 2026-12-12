@@ -1,6 +1,5 @@
 import Link from "next/link"
 import {ChevronLeft, ChevronRight} from "lucide-react"
-import React from "react"
 
 type PaginationProps = {
     total: number,

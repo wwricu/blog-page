@@ -1,6 +1,6 @@
 'use client'
 
-import React, {useRef, useState} from 'react'
+import {useRef, useState} from 'react'
 import {House, Info, List, Search, Tags} from 'lucide-react'
 import {usePathname, useRouter} from "next/navigation"
 import Link from "next/link"

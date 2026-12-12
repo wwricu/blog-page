@@ -1,5 +1,4 @@
 import {PostDetailVO} from "@/common/model"
-import React from "react"
 import {PostCategory, PostCreateTime, PostTagList} from "@/components/PostMeta"
 import { notFound } from "next/navigation"
 import ImageLightbox from "@/components/ImageLightbox"

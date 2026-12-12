@@ -1,7 +1,5 @@
 "use client"
 
-import React from "react"
-
 export default function Error() {
     return (
         <div className='flex-1 flex flex-col w-full max-md:w-full md:w-3xl max-sm:m-1 sm:m-2 md:m-3'>

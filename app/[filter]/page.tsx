@@ -1,7 +1,6 @@
 import {TagTypeEnum} from "@/common/model"
 import TagView from "@/components/TagView"
 import {CategoriesURL, TagsUrl} from "@/common/common"
-import React from "react"
 import PostView from "@/components/PostView"
 import {Metadata} from "next"
 import {permanentRedirect} from "next/navigation"
