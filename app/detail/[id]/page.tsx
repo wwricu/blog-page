@@ -15,7 +15,7 @@ export const generateMetadata = async ({ params }: PageProps<'/detail/[id]'>): P
         openGraph: {
             title: postDetailVO.title,
             url: `/detail/${postDetailVO.id}`,
-            images: postDetailVO.cover ? [{ url: postDetailVO.cover.url, alt: postDetailVO.cover.name ?? undefined }] : undefined,
+            images: postDetailVO.cover?.url ? [{ url: postDetailVO.cover.url, alt: postDetailVO.cover.name ?? undefined }] : undefined,
             type: 'article',
             authors: 'wwr',
             publishedTime: postDetailVO.create_time,

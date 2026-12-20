@@ -4,7 +4,7 @@ import Link from 'next/link'
 import {PostCategory, PostCreateTime, PostTagList} from "@/components/PostMeta"
 
 export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO }) {
-    const hasCover = postDetailVO.cover?.url != null
+    const cover = postDetailVO.cover
     const detailHref = `/detail/${postDetailVO.id}`
 
     return (
@@ -16,15 +16,15 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
             {/* whole-card link; category/tag links sit above it via relative */}
             <Link href={detailHref} aria-label={postDetailVO.title} className='absolute inset-0 focus-visible:ring-2 focus-visible:ring-primary/60'/>
             {
-                hasCover ? (
+                cover?.url ? (
                     <Link href={detailHref} aria-label={postDetailVO.title} className='relative block w-full aspect-[5/2] overflow-hidden'>
                         <Image
                             priority
                             quality={80}
                             width={1024}
                             height={400}
-                            alt={postDetailVO.cover!.name ?? postDetailVO.title}
-                            src={postDetailVO.cover!.url}
+                            alt={cover.name ?? postDetailVO.title}
+                            src={cover.url}
                             className='object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.02]'
                         />
                     </Link>

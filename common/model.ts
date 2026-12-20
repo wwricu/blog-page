@@ -6,7 +6,7 @@ export enum TagTypeEnum {
 export interface TagVO {
     id: number
     name: string
-    type: string
+    type: TagTypeEnum
     count: number
 }
 
@@ -14,7 +14,7 @@ export interface PostResourceVO {
     id: number
     name: string | null
     key: string
-    url: string
+    url: string | null
 }
 
 export interface PostPreviewVO {
