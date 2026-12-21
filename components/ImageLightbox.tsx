@@ -25,7 +25,7 @@ export default function ImageLightbox({ html }: { html: string }) {
         <>
             <div
                 ref={ref}
-                className='prose max-w-none! max-md:prose-sm leading-relaxed [&_img]:cursor-zoom-in [&_img]:focus-visible:outline-2 [&_img]:focus-visible:outline-offset-2 [&_img]:focus-visible:outline-primary'
+                className='prose max-w-none! leading-[1.8] [&_img]:cursor-zoom-in [&_img]:transition-shadow [&_img]:duration-200 [&_img]:hover:shadow-lg [&_img]:focus-visible:outline-2 [&_img]:focus-visible:outline-offset-2 [&_img]:focus-visible:outline-primary'
                 dangerouslySetInnerHTML={{ __html: html }}
                 onClick={(e) => open(e.target)}
                 onKeyDown={(e) => {

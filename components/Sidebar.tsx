@@ -56,22 +56,22 @@ export default function Sidebar({site, children}: { site: SiteVO, children?: Rea
     }
 
     return (
-        <aside className='max-lg:hidden sticky top-0 left-0 h-svh w-60 shrink-0 flex flex-col bg-base-200 border-r border-base-300'>
+        <aside className='max-lg:hidden sticky top-0 left-0 h-svh w-64 shrink-0 flex flex-col bg-base-200 border-r border-base-300'>
             <Link href='/' className='block px-5 pt-6 pb-5'>
-                <div className='text-[17px] font-semibold text-base-content tracking-tight leading-none'>
+                <div className='font-serif text-[22px] font-medium tracking-tight leading-none text-base-content'>
                     {site.title}
                 </div>
-                <p className='text-xs text-base-content/60 mt-1.5'>{site.tagline}</p>
+                <p className='mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-base-content/50'>{site.tagline}</p>
             </Link>
 
-            <form onSubmit={(e) => { e.preventDefault(); submitSearch() }} className='px-2'>
-                <label className='flex items-center gap-2 px-3 h-9 rounded-lg bg-base-300/50 transition-colors focus-within:bg-base-100 focus-within:ring-1 focus-within:ring-primary/40'>
-                    <Search className='w-4 h-4 stroke-base-content/60 shrink-0'/>
+            <form onSubmit={(e) => { e.preventDefault(); submitSearch() }} className='px-3'>
+                <label className='flex items-center gap-2 px-3 h-9 rounded-lg bg-base-100 ring-1 ring-base-300 transition-shadow focus-within:ring-primary/50'>
+                    <Search className='w-3.5 h-3.5 stroke-base-content/45 shrink-0'/>
                     <input
                         type='text'
                         maxLength={128}
-                        className='grow min-w-0 bg-transparent text-sm text-base-content placeholder:text-base-content/55 outline-none'
-                        placeholder='Search...'
+                        className='grow min-w-0 bg-transparent text-sm text-base-content placeholder:text-base-content/45 outline-none'
+                        placeholder='Search…'
                         value={keyword}
                         onChange={(e) => setKeyword(e.target.value)}
                     />
@@ -82,25 +82,26 @@ export default function Sidebar({site, children}: { site: SiteVO, children?: Rea
                 {children}
             </div>
 
-            <div className='mt-auto px-2 pl-5 py-4 border-t border-base-300 flex items-center justify-between text-xs text-base-content/70'>
+            <div className='mt-auto px-4 py-3.5 border-t border-base-300 flex items-center justify-between font-mono text-[11px] text-base-content/50'>
                 <span>© {new Date().getFullYear()} {site.title}</span>
-                <div className='flex items-center gap-1'>
+                <div className='flex items-center gap-0.5'>
                     <button
                         type='button'
                         onClick={cycleTheme}
-                        className='inline-flex items-center justify-center w-7 h-7 rounded-md hover:bg-base-300/60 hover:text-base-content transition-colors'
+                        className='inline-flex items-center justify-center w-7 h-7 rounded-md transition-colors hover:bg-base-300/60 hover:text-base-content'
                         aria-label={themeLabel}
                         title={themeLabel}
                     >
-                        {theme === null ? <SunMoon className='w-4 h-4'/> : theme === DarkTheme ? <Moon className='w-4 h-4'/> : <Sun className='w-4 h-4'/>}
+                        {theme === null ? <SunMoon className='w-3.5 h-3.5'/> : theme === DarkTheme ? <Moon className='w-3.5 h-3.5'/> : <Sun className='w-3.5 h-3.5'/>}
                     </button>
                     <button
                         type='button'
                         onClick={() => setIsModalOpen(true)}
-                        className='inline-flex items-center justify-center w-7 h-7 rounded-md hover:bg-base-300/60 hover:text-base-content transition-colors'
+                        className='inline-flex items-center justify-center w-7 h-7 rounded-md transition-colors hover:bg-base-300/60 hover:text-base-content'
                         aria-label='About'
+                        title='About'
                     >
-                        <Info className='w-4 h-4'/>
+                        <Info className='w-3.5 h-3.5'/>
                     </button>
                 </div>
             </div>

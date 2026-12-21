@@ -4,18 +4,17 @@ import {useRef, useState} from 'react'
 import {House, Info, List, Search, Tags} from 'lucide-react'
 import {usePathname, useRouter} from "next/navigation"
 import Link from "next/link"
-import {IconClassNames, SearchUrl} from "@/common/common"
+import {SearchUrl} from "@/common/common"
 import {SiteVO} from "@/common/model"
 import AboutDialog from "@/components/AboutDialog"
-
-const menuItemClassName = `btn btn-sm btn-ghost rounded-none border-0 shadow-none h-full text-base-content
-                           border-b-2 pt-0.5 hover:bg-primary/10 max-sm:pl-2 max-sm:pr-2`
 
 const headers = [
     { url: '/', label: 'Home', Icon: House },
     { url: '/categories', label: 'Categories', Icon: List },
     { url: '/tags', label: 'Tags', Icon: Tags, iconClassName: 'relative top-[0.75px] transform scale-x-[-1]'},
 ]
+
+const itemClass = 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-sm transition-colors max-sm:px-2'
 
 export default function Header({site}: { site: SiteVO }) {
     const pathname = usePathname()
@@ -27,43 +26,47 @@ export default function Header({site}: { site: SiteVO }) {
     const isActive = (path?: string) => isModalOpen ? path == null
         : path != null && (path === '/' ? currentRoute === '/' : currentRoute === path || currentRoute.startsWith(`${path}/`))
 
-    const getButtonStyle = (path?: string) =>
-        `${menuItemClassName} ${isActive(path) ? 'border-primary text-primary font-semibold' : 'border-transparent font-normal text-base-content/85'}`
+    const getItemStyle = (path?: string) =>
+        `${itemClass} ${isActive(path) ? 'bg-primary/10 font-medium text-primary' : 'text-base-content/70 hover:bg-base-300/50 hover:text-base-content'}`
 
     const getIconStyle = (path?: string) =>
-        `${IconClassNames} ${isActive(path) ? 'stroke-primary' : 'stroke-base-content/80'}`
+        `w-4 h-4 shrink-0 ${isActive(path) ? 'stroke-primary' : 'stroke-current'}`
 
     return (
         <>
-            <div className='sr-only'>{site.title}</div>
-            <div className='flex justify-between items-center sticky z-100 top-0 bg-base-200 border-b border-base-300 h-9 overflow-x-auto overflow-y-clip'>
-                <div className='flex justify-start items-center h-full'>
+            <header className='sticky z-50 top-0 flex justify-between items-center gap-2 h-12 px-3 bg-base-200/85 backdrop-blur border-b border-base-300'>
+                <Link href='/' className='shrink-0 font-serif text-[20px] font-medium leading-none tracking-tight text-base-content'>
+                    {site.title}
+                </Link>
+                <nav className='flex items-center gap-0.5'>
                     {
                         headers.map(({url, label, Icon, iconClassName}) =>
-                            <Link key={url} href={url} className={getButtonStyle(url)}>
+                            <Link key={url} href={url} aria-label={label} className={getItemStyle(url)}>
                                 <Icon className={`${getIconStyle(url)} ${iconClassName ?? ''}`}/>
-                                {label}
+                                <span className='max-sm:hidden'>{label}</span>
                             </Link>
                         )
                     }
-                </div>
-                <div className='flex items-center h-full'>
                     <button
-                        className={getButtonStyle(`/${SearchUrl}`)}
+                        className={getItemStyle(`/${SearchUrl}`)}
                         onClick={() => { setTerm(new URLSearchParams(window.location.search).get('keyword') ?? ''); searchRef.current?.showModal() }}
+                        aria-label='Search'
                     >
-                        <Search className={getIconStyle(`/${SearchUrl}`)}/>Search
+                        <Search className={getIconStyle(`/${SearchUrl}`)}/>
+                        <span className='max-sm:hidden'>Search</span>
                     </button>
                     <button
-                        className={getButtonStyle()}
+                        className={getItemStyle()}
                         onClick={() => setIsModalOpen(true)}
+                        aria-label='About'
                     >
-                        <Info className={getIconStyle()}/>About
+                        <Info className={getIconStyle()}/>
+                        <span className='max-sm:hidden'>About</span>
                     </button>
-                </div>
-            </div>
+                </nav>
+            </header>
             <dialog ref={searchRef} className='modal'>
-                <div className='modal-box bg-base-100 ring-1 ring-base-300/70 w-full max-w-sm rounded-2xl p-4 shadow-xl'>
+                <div className='modal-box bg-base-100 ring-1 ring-base-300 w-full max-w-sm rounded-2xl p-4 shadow-2xl'>
                     <form
                         className='flex items-center gap-2'
                         onSubmit={(e) => {
@@ -74,16 +77,16 @@ export default function Header({site}: { site: SiteVO }) {
                             router.push(`/${SearchUrl}?keyword=${encodeURIComponent(keyword)}`)
                         }}
                     >
-                        <label className='flex grow items-center gap-2 px-3 h-10 rounded-lg bg-base-300/50 transition-colors focus-within:ring-1 focus-within:ring-primary/40'>
-                            <Search className='w-4 h-4 stroke-base-content/60 shrink-0'/>
+                        <label className='flex grow items-center gap-2 px-3 h-10 rounded-lg bg-base-200 ring-1 ring-base-300/70 transition-shadow focus-within:ring-primary/50'>
+                            <Search className='w-4 h-4 stroke-base-content/50 shrink-0'/>
                             <input
                                 type='text'
                                 name='keyword'
                                 maxLength={128}
                                 value={term}
                                 onChange={(e) => setTerm(e.target.value)}
-                                placeholder='Search...'
-                                className='grow min-w-0 bg-transparent text-sm text-base-content placeholder:text-base-content/55 outline-none'
+                                placeholder='Search…'
+                                className='grow min-w-0 bg-transparent text-sm text-base-content placeholder:text-base-content/45 outline-none'
                             />
                         </label>
                         <button type='submit' className='btn btn-primary btn-sm h-10 shrink-0 rounded-lg px-4'>Search</button>

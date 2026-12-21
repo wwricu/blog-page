@@ -9,9 +9,9 @@ type PaginationProps = {
     baseUrl: string
 }
 
-const itemClass = 'flex h-8 min-w-8 items-center justify-center rounded-md px-1 text-sm transition-colors'
-const inactiveClass = 'text-base-content/70 hover:bg-base-300/50 hover:text-base-content'
-const activeClass = 'bg-primary/10 text-primary font-medium ring-1 ring-primary/25'
+const itemClass = 'flex h-8 min-w-8 items-center justify-center rounded-lg px-1 text-sm transition-colors'
+const inactiveClass = 'text-base-content/60 hover:bg-base-300/50 hover:text-base-content'
+const activeClass = 'bg-primary text-primary-content font-medium shadow-sm'
 
 export default function Pagination({ current = 1, total, pageSize = 10, baseUrl, className }: PaginationProps) {
     const pageCount = Math.ceil(total / pageSize)
@@ -54,8 +54,7 @@ export default function Pagination({ current = 1, total, pageSize = 10, baseUrl,
 
     return (
         <nav aria-label='Pagination' className={`
-            flex items-center justify-between gap-3 min-w-2xs w-full max-md:w-full md:w-3xl
-            rounded-xl bg-base-100 ring-1 ring-base-300 px-2 py-1.5 ${className}
+            flex items-center justify-between gap-3 w-full px-1 xl:w-4xl ${className}
         `}>
             {edge(current - 1, 'Prev', ChevronLeft, true)}
             <div className='flex items-center gap-1'>

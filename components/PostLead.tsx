@@ -9,37 +9,39 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
 
     return (
         <div className={
-            `group relative flex flex-col min-w-2xs w-full overflow-hidden rounded-xl mb-1
-            bg-base-100 ring-1 ring-base-300/70 transition-shadow hover:shadow-sm hover:ring-base-content/25
-            max-md:w-full md:w-3xl`
+            `group relative flex flex-col w-full overflow-hidden rounded-xl
+            bg-base-100 ring-1 ring-base-300/70 transition-shadow duration-200
+            hover:shadow-[0_16px_40px_-24px_rgba(0,0,0,0.25)] hover:ring-base-content/20
+            xl:w-4xl`
         }>
             {/* whole-card link; category/tag links sit above it via relative */}
-            <Link href={detailHref} aria-label={postDetailVO.title} className='absolute inset-0 focus-visible:ring-2 focus-visible:ring-primary/60'/>
+            <Link href={detailHref} aria-label={postDetailVO.title} className='absolute inset-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60'/>
             {
                 cover?.url ? (
-                    <Link href={detailHref} aria-label={postDetailVO.title} className='relative block w-full aspect-[5/2] overflow-hidden'>
+                    <div className='relative block w-full aspect-[5/2] overflow-hidden bg-base-200'>
                         <Image
                             priority
                             quality={80}
                             width={1024}
-                            height={400}
+                            height={410}
                             alt={cover.name ?? postDetailVO.title}
                             src={cover.url}
-                            className='object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.02]'
+                            className='object-cover w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.025]'
                         />
-                    </Link>
+                    </div>
                 ) : null
             }
-            <div className='flex flex-col flex-1 px-4 py-5 sm:px-5 sm:py-6 md:max-w-2xl'>
-                <div className='w-full'>
-                    <h2 className='text-base-content text-[19px] font-semibold tracking-tight leading-7 line-clamp-2 sm:text-[21px] transition-colors group-hover:text-primary'>
-                        {postDetailVO.title}
-                    </h2>
-                    <p className='mt-1 text-base-content/70 font-normal leading-6 text-sm line-clamp-2'>
-                        {postDetailVO.preview}
-                    </p>
-                </div>
-                <div className='mt-2 flex gap-x-3 gap-y-1 w-full flex-nowrap overflow-hidden'>
+            <div className='flex flex-col px-5 py-5 sm:px-8 sm:py-7'>
+                <span className='flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-secondary'>
+                    <span className='h-1 w-1 rounded-full bg-secondary'/>Latest
+                </span>
+                <h2 className='mt-2.5 text-base-content text-xl sm:text-[26px] font-bold tracking-tight leading-[1.35] line-clamp-2 transition-colors group-hover:text-primary'>
+                    {postDetailVO.title}
+                </h2>
+                <p className='mt-2 text-base-content/70 font-normal leading-6 sm:leading-7 text-sm sm:text-[15px] line-clamp-2'>
+                    {postDetailVO.preview}
+                </p>
+                <div className='mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 w-full'>
                     <PostCreateTime createTime={postDetailVO.create_time}/>
                     <PostCategory category={postDetailVO.category}/>
                     <PostTagList tagList={postDetailVO.tag_list}/>

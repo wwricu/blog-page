@@ -2,7 +2,7 @@ import React from "react"
 import type { Metadata } from "next"
 import '@/styles/globals.css'
 import Header from "@/components/Header"
-import {DarkTheme, LightTheme, sansSerif, SiteUrl} from "@/common/common"
+import {DarkTheme, displaySerif, LightTheme, monospace, sansSerif, SiteUrl} from "@/common/common"
 import Sidebar from "@/components/Sidebar"
 import SidebarBrowse from "@/components/SidebarBrowse"
 import {Analytics} from "@vercel/analytics/next"
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const Footer = ({title}: { title: string }) => {
     return (
-        <footer className='lg:hidden w-full shrink-0 border-t border-base-300 py-4 text-center text-xs text-base-content/70'>
+        <footer className='lg:hidden w-full shrink-0 border-t border-base-300 py-4 text-center font-mono text-[11px] text-base-content/50'>
             © {new Date().getFullYear()} {title}
         </footer>
     )
@@ -34,11 +34,11 @@ const Footer = ({title}: { title: string }) => {
 export default async function RootLayout({children}: { children: React.ReactNode }) {
     const site = await GetSiteAPI()
     return (
-        <html lang="zh-CN" className={sansSerif.variable}>
+        <html lang="zh-CN" className={`${sansSerif.variable} ${monospace.variable} ${displaySerif.variable}`}>
             <head>
                 <script dangerouslySetInnerHTML={{__html: `try{const t=localStorage.getItem('theme');if(t==='${LightTheme}'||t==='${DarkTheme}')document.documentElement.dataset.theme=t}catch{}`}}/>
             </head>
-            <body className='flex flex-col min-h-screen bg-base-200'>
+            <body className='flex flex-col min-h-screen bg-base-200 antialiased'>
                 <div className='lg:hidden'>
                     <Header site={site}/>
                 </div>

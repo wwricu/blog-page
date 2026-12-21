@@ -12,7 +12,7 @@ type PaginationProps = {
     tag?: string
     className?: string,
 }
-const buttonClassNames = 'flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-base-100 py-3 text-sm font-medium text-base-content/70 ring-1 ring-base-300 transition-shadow hover:shadow-sm hover:text-primary'
+const buttonClassNames = 'flex w-full cursor-pointer items-center justify-center gap-1.5 py-4 text-sm font-medium text-base-content/65 transition-colors hover:bg-base-200/60 hover:text-primary disabled:opacity-60'
 const useInfiniteScroll = (enabled: boolean, onBottom: () => void, threshold: number = 100) => {
     const onBottomRef = useRef(onBottom)
     useEffect(() => { onBottomRef.current = onBottom }, [onBottom])
@@ -75,13 +75,13 @@ export default function MobilePagination({ pageIndex = 1, category, tag, classNa
                     (
                         <button type='button' className={buttonClassNames} disabled={loading}
                                 onClick={() => { setActive(true); loadNext() }}>
-                            {loading ? 'Loading...' : failed ? 'Failed to load · Tap to retry' : <>Show more <ChevronDown className='w-3.5 h-3.5'/></>}
+                            {loading ? 'Loading…' : failed ? 'Failed to load · Tap to retry' : <>Show more <ChevronDown className='w-3.5 h-3.5'/></>}
                         </button>
                     ) : active ?
                     (
                         <button type='button' className={buttonClassNames}
                                 onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>Back to top</button>
-                    ) : <div className='mb-px'/>
+                    ) : null
                 }
             </div>
         </>

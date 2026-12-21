@@ -15,24 +15,26 @@ export default async function PostDetailView({ postDetailVO }: { postDetailVO: P
     const readMinutes = estimateReadMinutes(postDetailVO.content)
 
     return (
-        <article className='flex-1 w-full max-md:w-full md:w-3xl max-sm:m-1 sm:m-2 md:m-3 overflow-hidden rounded-xl bg-base-100 ring-1 ring-base-300/70'>
-            {cover ? <PostCover url={cover.url} name={cover.name}/> : null}
-            <div className='px-3 sm:px-4 pt-6 pb-6 sm:pt-8 sm:pb-8'>
-                <header className='pb-5 border-b border-base-300/70'>
-                    <h1 className='text-base-content text-2xl sm:text-[28px] font-semibold tracking-tight'>
-                        {postDetailVO.title}
-                    </h1>
-                    <div className='mt-3 flex items-center flex-wrap gap-x-3 gap-y-1'>
-                        <PostCreateTime createTime={postDetailVO.create_time}/>
-                        <PostCategory category={postDetailVO.category}/>
-                        <PostTagList tagList={postDetailVO.tag_list}/>
-                        <span className='ml-auto text-sm text-base-content/70 tabular-nums'>{readMinutes} min read</span>
+        <div className='w-full max-w-[50rem] my-2 px-3 sm:my-3 sm:px-4 md:my-8'>
+            <article className='w-full overflow-hidden rounded-xl bg-base-100 ring-1 ring-base-300/70'>
+                {cover ? <PostCover url={cover.url} name={cover.name}/> : null}
+                <div className='px-5 pt-7 pb-8 sm:px-10 sm:pt-10 sm:pb-12'>
+                    <header className='pb-6 border-b border-base-300/70'>
+                        <h1 className='text-base-content text-[26px] sm:text-[34px] font-bold tracking-tight leading-[1.25] sm:leading-[1.2]'>
+                            {postDetailVO.title}
+                        </h1>
+                        <div className='mt-4 flex items-center flex-wrap gap-x-3 gap-y-1.5'>
+                            <PostCreateTime createTime={postDetailVO.create_time}/>
+                            <PostCategory category={postDetailVO.category}/>
+                            <PostTagList tagList={postDetailVO.tag_list}/>
+                            <span className='ml-auto font-mono text-xs text-base-content/55 tabular-nums'>{readMinutes} min read</span>
+                        </div>
+                    </header>
+                    <div className='pt-7'>
+                        <ImageLightbox html={postDetailVO.content}/>
                     </div>
-                </header>
-                <div className='pt-6'>
-                    <ImageLightbox html={postDetailVO.content}/>
                 </div>
-            </div>
-        </article>
+            </article>
+        </div>
     )
 }

@@ -1,4 +1,4 @@
-import {JetBrains_Mono, Noto_Sans} from "next/font/google"
+import {JetBrains_Mono, Newsreader, Noto_Sans} from "next/font/google"
 
 export const TagsUrl = 'tags'
 export const CategoriesURL = 'categories'
@@ -28,5 +28,12 @@ export const sansSerif = Noto_Sans({
 export const monospace = JetBrains_Mono({
     subsets: ['latin', 'latin-ext'],
     display: 'swap',
-    preload: false,
+    variable: '--font-jetbrains',
+})
+
+export const displaySerif = Newsreader({
+    subsets: ['latin', 'latin-ext'],
+    weight: ['400', '500'],
+    display: 'swap',
+    variable: '--font-newsreader',
 })
