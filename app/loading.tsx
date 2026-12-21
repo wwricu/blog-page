@@ -1,6 +1,6 @@
 export default function Loading() {
     return (
-        <div className='mt-4 flex w-full animate-pulse flex-col items-center gap-4 pb-4 px-2 sm:px-4 lg:px-6 md:mt-10 xl:px-0'>
+        <div className='mt-3 flex w-full animate-pulse flex-col items-center gap-4 pb-4 px-2 sm:px-4 lg:px-6 md:mt-6 xl:px-0'>
             <div className='h-64 w-full rounded-xl bg-base-100 ring-1 ring-base-300/70 md:h-80 xl:w-4xl'/>
             <div className='w-full overflow-hidden rounded-xl bg-base-100 ring-1 ring-base-300/70 divide-y divide-base-300/50 xl:w-4xl'>
                 {[0, 1, 2, 3].map((i) => (

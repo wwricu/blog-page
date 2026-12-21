@@ -52,14 +52,14 @@ export default function AboutDialog({ open, onClose, site }: AboutDialogProps) {
                         ].map(
                             (stat) => (
                                 <div key={stat.title} className='py-4 text-center'>
-                                    <div className='font-mono text-[10px] uppercase tracking-[0.14em] text-base-content/45'>{stat.title}</div>
-                                    <div className='mt-1.5 font-serif text-2xl leading-none font-medium tabular-nums text-base-content'>{stat.value}</div>
+                                    <div className='text-[10px] uppercase tracking-wider text-base-content/45'>{stat.title}</div>
+                                    <div className='mt-1.5 text-xl leading-none font-semibold tabular-nums text-base-content'>{stat.value}</div>
                                 </div>
                             )
                         )
                     }
                 </div>
-                <div className='grid grid-cols-2 gap-2.5 px-7 pb-7 font-mono text-xs'>
+                <div className='grid grid-cols-2 gap-2.5 px-7 pb-7 text-xs'>
                     <Link className='btn btn-ghost btn-sm rounded-lg border border-base-300 text-base-content/75 gap-1.5 transition-colors hover:border-primary/40 hover:text-primary'
                           href='https://github.com/wwricu' target='_blank' rel='noopener noreferrer'>
                         <GithubIcon className={IconClassNames}/>GitHub

@@ -6,7 +6,7 @@ import SidebarLink from '@/components/SidebarLink'
 
 const Group = ({ title, tags, base }: { title: string, tags: TagVO[], base: string }) => (
     <details open className='pt-5 first:pt-0'>
-        <summary className='flex cursor-pointer select-none list-none items-center gap-1.5 px-5 pb-2 font-mono text-[10px] font-medium tracking-[0.16em] text-base-content/50 uppercase transition-colors hover:text-base-content [&::-webkit-details-marker]:hidden'>
+        <summary className='flex cursor-pointer select-none list-none items-center gap-1.5 px-5 pb-2 text-[11px] font-medium tracking-wider text-base-content/60 uppercase transition-colors hover:text-base-content [&::-webkit-details-marker]:hidden'>
             <ChevronRight className='w-3 h-3 shrink-0'/>
             {title}
             <span className='ml-auto pr-1 font-normal tracking-normal tabular-nums text-base-content/35'>{tags.length}</span>
@@ -20,7 +20,7 @@ const Group = ({ title, tags, base }: { title: string, tags: TagVO[], base: stri
                 >
                     <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-base-content/25 transition-colors group-hover:bg-primary group-aria-[current=page]:bg-primary'/>
                     <span className='truncate'>{tag.name}</span>
-                    <span className='ml-auto shrink-0 font-mono text-[11px] tabular-nums text-base-content/40 transition-colors group-hover:text-base-content/60'>
+                    <span className='ml-auto shrink-0 text-xs tabular-nums text-base-content/40 transition-colors group-hover:text-base-content/60'>
                         {tag.count}
                     </span>
                 </SidebarLink>

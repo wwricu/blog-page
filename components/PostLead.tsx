@@ -32,7 +32,7 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
                 ) : null
             }
             <div className='flex flex-col px-5 py-5 sm:px-8 sm:py-7'>
-                <span className='flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-secondary'>
+                <span className='flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-secondary'>
                     <span className='h-1 w-1 rounded-full bg-secondary'/>Latest
                 </span>
                 <h2 className='mt-2.5 text-base-content text-xl sm:text-[26px] font-bold tracking-tight leading-[1.35] line-clamp-2 transition-colors group-hover:text-primary'>

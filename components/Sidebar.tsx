@@ -61,7 +61,7 @@ export default function Sidebar({site, children}: { site: SiteVO, children?: Rea
                 <div className='font-serif text-[22px] font-medium tracking-tight leading-none text-base-content'>
                     {site.title}
                 </div>
-                <p className='mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-base-content/50'>{site.tagline}</p>
+                <p className='mt-1.5 text-xs text-base-content/60'>{site.tagline}</p>
             </Link>
 
             <form onSubmit={(e) => { e.preventDefault(); submitSearch() }} className='px-3'>
@@ -82,7 +82,7 @@ export default function Sidebar({site, children}: { site: SiteVO, children?: Rea
                 {children}
             </div>
 
-            <div className='mt-auto px-4 py-3.5 border-t border-base-300 flex items-center justify-between font-mono text-[11px] text-base-content/50'>
+            <div className='mt-auto px-4 py-3.5 border-t border-base-300 flex items-center justify-between text-xs text-base-content/50'>
                 <span>© {new Date().getFullYear()} {site.title}</span>
                 <div className='flex items-center gap-0.5'>
                     <button

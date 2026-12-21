@@ -40,7 +40,7 @@ export function useLightbox() {
                     />
                 )}
                 {activeSrc && activeAlt && (
-                    <p className='pointer-events-none absolute bottom-1 left-1/2 max-w-[80vw] -translate-x-1/2 truncate rounded-full bg-base-100/90 px-3 py-1 font-mono text-[11px] text-base-content/75 shadow-lg'>
+                    <p className='pointer-events-none absolute bottom-1 left-1/2 max-w-[80vw] -translate-x-1/2 truncate rounded-full bg-base-100/90 px-3 py-1 text-xs text-base-content/75 shadow-lg'>
                         {activeAlt}
                     </p>
                 )}

@@ -10,10 +10,10 @@ export default async function TagView({ tagType }: {  tagType: TagTypeEnum }) {
     const tags: TagVO[] = await GetAllTagsAPI(tagType)
 
     return (
-        <div className='w-full mt-4 mb-6 px-2 sm:px-4 lg:px-6 md:mt-10 xl:px-0 xl:w-4xl'>
+        <div className='w-full mt-3 mb-6 px-2 sm:px-4 lg:px-6 md:mt-6 xl:px-0 xl:w-4xl'>
             <div className='flex items-end justify-between gap-3'>
-                <h1 className='font-serif text-3xl sm:text-4xl font-medium tracking-tight text-base-content'>{title}</h1>
-                <span className='pb-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-base-content/45 tabular-nums'>
+                <h1 className='text-2xl sm:text-3xl font-bold tracking-tight text-base-content'>{title}</h1>
+                <span className='pb-1.5 text-xs text-base-content/45 tabular-nums'>
                     {tags.length} {isCategory ? 'categories' : 'tags'}
                 </span>
             </div>
@@ -34,7 +34,7 @@ export default async function TagView({ tagType }: {  tagType: TagTypeEnum }) {
                                         </span>
                                         <ArrowUpRight className='mt-1 w-4 h-4 shrink-0 stroke-base-content/25 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:stroke-primary'/>
                                     </span>
-                                    <span className='font-mono text-xs tabular-nums text-base-content/50'>
+                                    <span className='text-xs tabular-nums text-base-content/50'>
                                         {tag.count} {tag.count === 1 ? 'post' : 'posts'}
                                     </span>
                                 </Link>

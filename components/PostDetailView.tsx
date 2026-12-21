@@ -15,10 +15,10 @@ export default async function PostDetailView({ postDetailVO }: { postDetailVO: P
     const readMinutes = estimateReadMinutes(postDetailVO.content)
 
     return (
-        <div className='w-full max-w-[50rem] my-2 px-3 sm:my-3 sm:px-4 md:my-8'>
+        <div className='w-full px-2 sm:px-4 lg:px-6 mt-3 pb-4 md:mt-6 xl:px-0 xl:w-4xl'>
             <article className='w-full overflow-hidden rounded-xl bg-base-100 ring-1 ring-base-300/70'>
                 {cover ? <PostCover url={cover.url} name={cover.name}/> : null}
-                <div className='px-5 pt-7 pb-8 sm:px-10 sm:pt-10 sm:pb-12'>
+                <div className='px-4 pt-6 pb-8 sm:px-8 sm:pt-9 sm:pb-12'>
                     <header className='pb-6 border-b border-base-300/70'>
                         <h1 className='text-base-content text-[26px] sm:text-[34px] font-bold tracking-tight leading-[1.25] sm:leading-[1.2]'>
                             {postDetailVO.title}

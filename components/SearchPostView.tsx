@@ -7,7 +7,7 @@ export default async function SearchPostView({ keyword }: { keyword: string }) {
     const hits = await SearchBlogPosts(keyword)
 
     return (
-        <div className='flex flex-col items-center gap-4 w-full mt-4 pb-4 px-2 sm:px-4 lg:px-6 md:mt-10 xl:px-0'>
+        <div className='flex flex-col items-center gap-4 w-full mt-3 pb-4 px-2 sm:px-4 lg:px-6 md:mt-6 xl:px-0'>
             <div className='flex items-center justify-between gap-3 w-full px-1 sm:px-2 xl:px-0 xl:w-4xl'>
                 <div className='breadcrumbs py-0 min-w-0 text-sm text-base-content/55'>
                     <ul>
@@ -18,7 +18,7 @@ export default async function SearchPostView({ keyword }: { keyword: string }) {
                 </div>
                 {
                     hits.length > 0 ? (
-                        <span className='shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-base-content/45 tabular-nums'>
+                        <span className='shrink-0 text-xs text-base-content/45 tabular-nums'>
                             {hits.length} {hits.length === 1 ? 'result' : 'results'}
                         </span>
                     ) : null
@@ -43,7 +43,7 @@ export default async function SearchPostView({ keyword }: { keyword: string }) {
             }
             {
                 hits.length >= 30 ? (
-                    <p className='py-1 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-base-content/45 xl:w-4xl'>
+                    <p className='py-1 text-center text-xs text-base-content/45 xl:w-4xl'>
                         Showing the first 30 matches.
                     </p>
                 ) : null
