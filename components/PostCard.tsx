@@ -17,10 +17,10 @@ export default function PostCard({ postDetailVO, index, className = '', snippet 
                     {postDetailVO.title}
                 </h3>
                 {snippet ? (
-                    <p className={`w-full mt-1 text-base-content/65 font-normal leading-6 text-sm line-clamp-1 max-sm:text-xs ${markStyle}`}
+                    <p className={`w-full mt-1.5 text-base-content/65 font-normal leading-6 text-sm line-clamp-1 max-sm:text-xs ${markStyle}`}
                        dangerouslySetInnerHTML={{__html: snippet}}/>
                 ) : (
-                    <p className='w-full mt-1 text-base-content/65 font-normal leading-6 text-sm line-clamp-1 max-sm:text-xs'>{postDetailVO.preview}</p>
+                    <p className='w-full mt-1.5 text-base-content/65 font-normal leading-6 text-sm line-clamp-1 max-sm:text-xs'>{postDetailVO.preview}</p>
                 )}
                 <div className='mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 w-full'>
                     <PostCreateTime createTime={postDetailVO.create_time}/>

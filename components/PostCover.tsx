@@ -21,7 +21,7 @@ export default function PostCover({ url, name }: { url: string, name: string }) 
                     height={400}
                     alt={name}
                     src={url}
-                    className='w-full h-56 sm:h-88 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]'
+                    className='w-full h-56 sm:h-80 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]'
                 />
             </button>
             {dialog}

@@ -10,7 +10,7 @@ export default async function TagView({ tagType }: {  tagType: TagTypeEnum }) {
     const tags: TagVO[] = await GetAllTagsAPI(tagType)
 
     return (
-        <div className='w-full mt-3 mb-6 px-2 sm:px-4 lg:px-6 md:mt-6 xl:px-0 xl:w-4xl'>
+        <div className='w-full mt-3 mb-6 px-2 sm:px-4 lg:px-6 md:mt-4 xl:px-0 xl:w-4xl'>
             <div className='flex items-end justify-between gap-3'>
                 <h1 className='text-2xl sm:text-3xl font-bold tracking-tight text-base-content'>{title}</h1>
                 <span className='pb-1.5 text-xs text-base-content/45 tabular-nums'>

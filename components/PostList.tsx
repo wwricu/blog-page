@@ -26,7 +26,7 @@ export default function PostList({ page, pageSize, baseUrl, breadcrumb, mobile }
     const posts = lead ? page.data.slice(1) : page.data
 
     return (
-        <div className='flex flex-col items-center gap-4 w-full mt-3 pb-4 px-2 sm:px-4 lg:px-6 md:mt-6 xl:px-0'>
+        <div className='flex flex-col items-center gap-4 w-full mt-3 pb-4 px-2 sm:px-4 lg:px-6 md:mt-4 xl:px-0'>
             {
                 breadcrumb ? (
                     <div className='breadcrumbs py-0 w-full px-1 text-sm text-base-content/55 sm:px-2 xl:px-0 xl:w-4xl'>
