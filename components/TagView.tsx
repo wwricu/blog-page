@@ -20,7 +20,7 @@ export default async function TagView({ tagType }: {  tagType: TagTypeEnum }) {
             <div className='mt-4 h-px w-full bg-base-300/70'/>
             {
                 tags.length ? (
-                    <div className='mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+                    <div className='mt-5 grid gap-3 grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]'>
                         {
                             tags.map((tag: TagVO) => (
                                 <Link
