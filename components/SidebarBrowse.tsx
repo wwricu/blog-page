@@ -1,16 +1,18 @@
-import {ChevronRight} from 'lucide-react'
+import Link from 'next/link'
 import {GetAllTagsAPI} from '@/common/api'
 import {CategoriesURL, TagsUrl} from '@/common/common'
 import {TagTypeEnum, TagVO} from '@/common/model'
 import SidebarLink from '@/components/SidebarLink'
 
 const Group = ({ title, tags, base }: { title: string, tags: TagVO[], base: string }) => (
-    <details open className='pt-5 first:pt-0'>
-        <summary className='flex cursor-pointer select-none list-none items-center gap-1.5 px-5 pb-2 text-[11px] font-medium tracking-wider text-base-content/60 uppercase transition-colors hover:text-base-content [&::-webkit-details-marker]:hidden'>
-            <ChevronRight className='w-3 h-3 shrink-0'/>
+    <div className='pt-5 first:pt-0'>
+        <Link
+            href={`/${base}`}
+            className='flex items-center px-5 pb-2 text-[11px] font-medium tracking-wider text-base-content/60 uppercase transition-colors hover:text-base-content'
+        >
             {title}
             <span className='ml-auto pr-1 font-normal tracking-normal tabular-nums text-base-content/35'>{tags.length}</span>
-        </summary>
+        </Link>
         <nav className='flex flex-col gap-0.5 px-2'>
             {tags.map(tag => (
                 <SidebarLink
@@ -26,7 +28,7 @@ const Group = ({ title, tags, base }: { title: string, tags: TagVO[], base: stri
                 </SidebarLink>
             ))}
         </nav>
-    </details>
+    </div>
 )
 
 export default async function SidebarBrowse() {
