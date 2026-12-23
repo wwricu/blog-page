@@ -35,13 +35,13 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
                 <span className='flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-secondary'>
                     <span className='h-1 w-1 rounded-full bg-secondary'/>Latest
                 </span>
-                <h2 className='mt-2.5 text-base-content text-xl sm:text-[26px] font-bold tracking-tight leading-[1.35] line-clamp-2 transition-colors group-hover:text-primary'>
+                <h2 className='mt-2.5 text-base-content text-xl sm:text-[22px] font-bold tracking-tight leading-[1.35] line-clamp-2 transition-colors group-hover:text-primary'>
                     {postDetailVO.title}
                 </h2>
-                <p className='mt-2 text-base-content/70 font-normal leading-6 sm:leading-7 text-sm sm:text-[15px] line-clamp-2'>
+                <p className='mt-2 text-base-content/70 font-normal leading-6 sm:leading-7 text-sm sm:text-base line-clamp-2'>
                     {postDetailVO.preview}
                 </p>
-                <div className='mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 w-full'>
+                <div className='mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 w-full border-t border-base-300/60 pt-3.5'>
                     <PostCreateTime createTime={postDetailVO.create_time}/>
                     <PostCategory category={postDetailVO.category}/>
                     <PostTagList tagList={postDetailVO.tag_list}/>
