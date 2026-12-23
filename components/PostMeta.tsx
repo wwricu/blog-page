@@ -2,7 +2,7 @@ import Link from "next/link"
 import {TagVO} from "@/common/model"
 
 export const PostCreateTime = ({ createTime }: { createTime: string }) => (
-    <span className='text-xs text-base-content/60 tabular-nums'>
+    <span className='text-[13px] text-base-content/65 tabular-nums'>
         {createTime.slice(0, 10)}
     </span>
 )

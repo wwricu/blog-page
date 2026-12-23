@@ -3,7 +3,6 @@ import {PostCategory, PostCreateTime, PostTagList} from "@/components/PostMeta"
 import { notFound } from "next/navigation"
 import ImageLightbox from "@/components/ImageLightbox"
 import PostCover from "@/components/PostCover"
-import {estimateReadMinutes} from "@/common/common"
 
 export default async function PostDetailView({ postDetailVO }: { postDetailVO: PostDetailVO | null }) {
     if (!postDetailVO) {
@@ -12,7 +11,6 @@ export default async function PostDetailView({ postDetailVO }: { postDetailVO: P
     const coverUrl = postDetailVO.cover?.url
     const coverName = postDetailVO.cover?.name
     const cover = coverUrl ? { url: coverUrl, name: coverName ?? postDetailVO.title } : null
-    const readMinutes = estimateReadMinutes(postDetailVO.content)
 
     return (
         <div className='w-full px-2 sm:px-4 lg:px-6 mt-3 pb-4 md:mt-4 xl:px-0 xl:w-4xl'>
@@ -27,7 +25,6 @@ export default async function PostDetailView({ postDetailVO }: { postDetailVO: P
                             <PostCreateTime createTime={postDetailVO.create_time}/>
                             <PostCategory category={postDetailVO.category}/>
                             <PostTagList tagList={postDetailVO.tag_list}/>
-                            <span className='ml-auto text-xs text-base-content/55 tabular-nums'>{readMinutes} min read</span>
                         </div>
                     </header>
                     <div className='pt-6'>
