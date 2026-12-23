@@ -15,8 +15,8 @@ export const PostCategory = ({ category }: { category: TagVO | null }) => {
     return (
         <Link
             href={`/categories/${encodeURIComponent(category.name)}`}
-            className='relative shrink-0 rounded-md bg-primary/10 px-1.5 py-px text-xs font-medium leading-5 tracking-wide text-primary ring-1 ring-primary/20
-                transition-colors hover:bg-primary hover:text-primary-content hover:ring-primary'
+            className='relative shrink-0 rounded-md bg-secondary/10 px-1.5 py-px text-xs font-medium leading-5 tracking-wide text-secondary ring-1 ring-secondary/20
+                transition-colors hover:bg-secondary hover:text-secondary-content hover:ring-secondary'
         >
             {category.name}
         </Link>
