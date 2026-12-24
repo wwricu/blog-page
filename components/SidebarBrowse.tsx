@@ -17,7 +17,7 @@ const Group = ({ title, tags, base }: { title: string, tags: TagVO[], base: stri
                 <SidebarLink
                     key={tag.id}
                     href={`/${base}/${encodeURIComponent(tag.name)}`}
-                    className='group flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm text-base-content/75 transition-colors hover:bg-base-300/40 hover:text-base-content'
+                    className='group flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm text-base-content/75 transition-colors hover:bg-base-300/60 hover:text-base-content active:bg-base-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary/50'
                 >
                     <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-base-content/25 transition-colors group-hover:bg-primary group-aria-[current=page]:bg-primary'/>
                     <span className='truncate'>{tag.name}</span>

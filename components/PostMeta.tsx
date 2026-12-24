@@ -17,8 +17,8 @@ export const PostCategory = ({ category, onImage }: { category: TagVO | null, on
             href={`/categories/${encodeURIComponent(category.name)}`}
             className={`relative shrink-0 rounded-md px-1.5 py-px text-xs font-medium leading-5 tracking-wide transition-colors ${
                 onImage
-                    ? 'bg-white text-neutral-900 hover:bg-white/90'
-                    : 'bg-secondary/10 text-secondary ring-1 ring-secondary/20 hover:bg-secondary hover:text-secondary-content hover:ring-secondary'
+                    ? 'bg-white text-neutral-900 hover:bg-white/90 active:bg-white/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/80'
+                    : 'bg-secondary/10 text-secondary ring-1 ring-secondary/20 hover:bg-secondary hover:text-secondary-content hover:ring-secondary active:bg-secondary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary/50'
             }`}
         >
             {category.name}
@@ -39,8 +39,8 @@ export const PostTagList = ({ tagList, onImage }: { tagList: TagVO[], onImage?: 
                         href={`/tags/${encodeURIComponent(tag.name)}`}
                         className={`relative rounded-md px-1.5 py-px text-xs leading-5 transition-colors ${
                             onImage
-                                ? 'bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm hover:bg-white/25'
-                                : 'bg-base-200 text-base-content/70 hover:bg-base-300/60 hover:text-base-content'
+                                ? 'bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm hover:bg-white/25 active:bg-white/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/80'
+                                : 'bg-base-200 text-base-content/70 hover:bg-base-300 hover:text-base-content active:bg-base-300/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary/50'
                         }`}
                     >
                         #{tag.name}
