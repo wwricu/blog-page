@@ -9,7 +9,7 @@ export default function PostCard({ postDetailVO, index, className = '', snippet 
     const detailHref = `/detail/${postDetailVO.id}`
 
     return (
-        <div className={`${className} group relative flex items-center justify-between gap-5 w-full px-4 py-4 transition-colors hover:bg-base-200/50 sm:min-h-34 sm:px-5 sm:py-5`}>
+        <div className={`${className} group relative flex items-center justify-between gap-5 w-full px-4 py-4 transition-colors hover:bg-base-200/50 sm:px-5 sm:py-5`}>
             {/* whole-card link; category/tag links sit above it via relative */}
             <Link href={detailHref} aria-label={postDetailVO.title} className='absolute inset-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60'/>
             <div className='flex flex-col flex-1 items-start min-w-0'>
@@ -22,7 +22,7 @@ export default function PostCard({ postDetailVO, index, className = '', snippet 
                 ) : (
                     <p className='w-full mt-1.5 text-base-content/65 font-normal leading-6 text-sm line-clamp-1 max-sm:text-xs'>{postDetailVO.preview}</p>
                 )}
-                <div className='mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 w-full'>
+                <div className='mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 w-full min-h-5.5'>
                     <PostCreateTime createTime={postDetailVO.create_time}/>
                     <PostCategory category={postDetailVO.category}/>
                     <PostTagList tagList={postDetailVO.tag_list}/>
