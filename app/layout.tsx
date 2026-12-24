@@ -2,7 +2,7 @@ import React from "react"
 import type { Metadata } from "next"
 import '@/styles/globals.css'
 import Header from "@/components/Header"
-import {DarkTheme, displaySerif, LightTheme, monospace, sansSerif, SiteUrl} from "@/common/common"
+import {DarkTheme, LightTheme, monospace, sansSerif, SiteUrl} from "@/common/common"
 import Sidebar from "@/components/Sidebar"
 import SidebarBrowse from "@/components/SidebarBrowse"
 import {Analytics} from "@vercel/analytics/next"
@@ -34,7 +34,7 @@ const Footer = ({title}: { title: string }) => {
 export default async function RootLayout({children}: { children: React.ReactNode }) {
     const site = await GetSiteAPI()
     return (
-        <html lang="zh-CN" className={`${sansSerif.variable} ${monospace.variable} ${displaySerif.variable}`}>
+        <html lang="zh-CN" className={`${sansSerif.variable} ${monospace.variable}`}>
             <head>
                 <script dangerouslySetInnerHTML={{__html: `try{const t=localStorage.getItem('theme');if(t==='${LightTheme}'||t==='${DarkTheme}')document.documentElement.dataset.theme=t}catch{}`}}/>
             </head>

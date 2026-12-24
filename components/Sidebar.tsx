@@ -58,7 +58,7 @@ export default function Sidebar({site, children}: { site: SiteVO, children?: Rea
     return (
         <aside className='max-lg:hidden sticky top-0 left-0 h-svh w-64 shrink-0 flex flex-col bg-base-200 border-r border-base-300'>
             <Link href='/' className='block px-5 pt-6 pb-5'>
-                <div className='font-serif text-[22px] font-medium tracking-tight leading-none text-base-content'>
+                <div className='text-[19px] font-semibold tracking-tight leading-none text-base-content'>
                     {site.title}
                 </div>
                 <p className='mt-1.5 text-xs text-base-content/60'>{site.tagline}</p>

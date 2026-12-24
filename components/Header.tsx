@@ -35,7 +35,7 @@ export default function Header({site}: { site: SiteVO }) {
     return (
         <>
             <header className='sticky z-50 top-0 flex justify-between items-center gap-2 h-12 px-3 bg-base-200/85 backdrop-blur border-b border-base-300'>
-                <Link href='/' className='shrink-0 font-serif text-[20px] font-medium leading-none tracking-tight text-base-content'>
+                <Link href='/' className='shrink-0 text-[19px] font-semibold leading-none tracking-tight text-base-content'>
                     {site.title}
                 </Link>
                 <nav className='flex items-center gap-0.5'>

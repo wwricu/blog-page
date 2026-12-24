@@ -80,7 +80,6 @@
 @theme {
   --font-sans: var(--font-noto, "Noto Sans"), "Segoe UI", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", system-ui, sans-serif;
-  --font-serif: var(--font-newsreader, Georgia), "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
   --font-mono: var(--font-jetbrains, "JetBrains Mono"), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
