@@ -2,7 +2,7 @@ import Link from "next/link"
 import {TagVO} from "@/common/model"
 
 export const PostCreateTime = ({ createTime, onImage }: { createTime: string, onImage?: boolean }) => (
-    <span className={`text-[13px] tabular-nums ${onImage ? 'text-white/75' : 'text-base-content/65'}`}>
+    <span className={`text-[13px] tabular-nums ${onImage ? 'rounded-full bg-black/45 px-2.5 py-1 text-white ring-1 ring-white/15 backdrop-blur-sm' : 'text-base-content/65'}`}>
         {createTime.slice(0, 10)}
     </span>
 )

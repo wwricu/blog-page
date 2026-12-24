@@ -29,20 +29,20 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
                     />
                 ) : null
             }
-            <div className='absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/45 to-transparent'/>
-            <div className='absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/85 via-black/45 to-transparent'/>
-            <div className='relative flex flex-1 flex-col justify-between gap-6 p-5 text-white pointer-events-none sm:p-8'>
-                <div className='flex items-baseline justify-between gap-3'>
-                    <span className='relative pl-3 text-[11px] font-medium uppercase tracking-[0.14em] text-white/90'>
-                        <span className='absolute left-0 top-1/2 h-1 w-1 -translate-y-1/2 rounded-full bg-white'/>Latest
+            <div className='relative flex flex-1 flex-col justify-between text-white pointer-events-none'>
+                <div className='relative z-10 flex items-center justify-between gap-3 p-5 sm:px-8 sm:pt-8'>
+                    <span className='inline-flex items-center gap-2 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-900 ring-1 ring-black/10'>
+                        <span className='h-1.5 w-1.5 rounded-full bg-secondary'/>Latest
                     </span>
                     <PostCreateTime createTime={postDetailVO.create_time} onImage/>
                 </div>
-                <div>
+                {/* text block carries its own scrim so it stays readable on light covers */}
+                <div className='relative bg-gradient-to-b from-black/60 to-black/85 px-5 pb-5 pt-6 sm:px-8 sm:pb-8
+                    before:absolute before:inset-x-0 before:bottom-full before:h-24 before:bg-gradient-to-t before:from-black/60 before:to-transparent sm:before:h-32'>
                     <h2 className='text-[22px] sm:text-[28px] font-bold tracking-tight leading-[1.3] line-clamp-2'>
                         {postDetailVO.title}
                     </h2>
-                    <p className='mt-2.5 max-w-2xl text-sm leading-6 text-white/80 line-clamp-2'>
+                    <p className='mt-2.5 max-w-2xl text-sm leading-6 text-white/85 line-clamp-2'>
                         {postDetailVO.preview}
                     </p>
                     {
