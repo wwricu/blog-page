@@ -8,10 +8,9 @@ const Group = ({ title, tags, base }: { title: string, tags: TagVO[], base: stri
     <div className='pt-5 first:pt-0'>
         <Link
             href={`/${base}`}
-            className='flex items-center px-5 pb-2 text-[11px] font-medium tracking-wider text-base-content/60 uppercase transition-colors hover:text-base-content'
+            className='block px-5 pb-2 text-[11px] font-medium tracking-wider text-base-content/60 uppercase transition-colors hover:text-base-content'
         >
             {title}
-            <span className='ml-auto pr-1 font-normal tracking-normal tabular-nums text-base-content/35'>{tags.length}</span>
         </Link>
         <nav className='flex flex-col gap-0.5 px-2'>
             {tags.map(tag => (
