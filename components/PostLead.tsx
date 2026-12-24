@@ -1,11 +1,13 @@
 import {PostPreviewVO} from '@/common/model'
 import Image from 'next/image'
 import Link from 'next/link'
+import {ArrowRight} from 'lucide-react'
 import {PostCategory, PostCreateTime, PostTagList} from "@/components/PostMeta"
 
 export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO }) {
     const cover = postDetailVO.cover
     const detailHref = `/detail/${postDetailVO.id}`
+    const hasMeta = postDetailVO.category !== null || postDetailVO.tag_list.length > 0
 
     return (
         <div className={
@@ -32,20 +34,29 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
                 ) : null
             }
             <div className='flex flex-col px-5 py-5 sm:px-8 sm:py-7'>
-                <span className='flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-secondary'>
-                    <span className='h-1 w-1 rounded-full bg-secondary'/>Latest
-                </span>
-                <h2 className='mt-2.5 text-base-content text-xl sm:text-[22px] font-bold tracking-tight leading-[1.35] line-clamp-2 transition-colors group-hover:text-primary'>
+                <div className='flex items-center justify-between gap-3'>
+                    <span className='flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-secondary'>
+                        <span className='h-px w-4 bg-secondary/70'/>Latest
+                    </span>
+                    <PostCreateTime createTime={postDetailVO.create_time}/>
+                </div>
+                <h2 className='mt-3 text-base-content text-[22px] sm:text-[27px] font-bold tracking-tight leading-[1.3] line-clamp-2 transition-colors group-hover:text-primary'>
                     {postDetailVO.title}
                 </h2>
-                <p className='mt-2 text-base-content/70 font-normal leading-6 sm:leading-7 text-sm sm:text-base line-clamp-2'>
+                <p className='mt-2.5 text-base-content/70 font-normal leading-6 sm:leading-7 text-sm sm:text-base line-clamp-2'>
                     {postDetailVO.preview}
                 </p>
-                <div className='mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 w-full border-t border-base-300/60 pt-3.5'>
-                    <PostCreateTime createTime={postDetailVO.create_time}/>
-                    <PostCategory category={postDetailVO.category}/>
-                    <PostTagList tagList={postDetailVO.tag_list}/>
-                </div>
+                {
+                    hasMeta ? (
+                        <div className='mt-4 flex items-center gap-2'>
+                            <div className='flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1'>
+                                <PostCategory category={postDetailVO.category}/>
+                                <PostTagList tagList={postDetailVO.tag_list}/>
+                            </div>
+                            <ArrowRight className='ml-auto h-4 w-4 shrink-0 stroke-base-content/25 transition-all duration-200 group-hover:translate-x-1 group-hover:stroke-primary'/>
+                        </div>
+                    ) : null
+                }
             </div>
         </div>
     )
