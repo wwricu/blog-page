@@ -40,10 +40,10 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
                     </span>
                     <PostCreateTime createTime={postDetailVO.create_time}/>
                 </div>
-                <h2 className='mt-3 text-base-content text-[22px] sm:text-[27px] font-bold tracking-tight leading-[1.3] line-clamp-2 transition-colors group-hover:text-primary'>
+                <h2 className='mt-3 text-base-content text-xl sm:text-2xl font-bold tracking-tight leading-[1.35] line-clamp-2 transition-colors group-hover:text-primary'>
                     {postDetailVO.title}
                 </h2>
-                <p className='mt-2.5 text-base-content/70 font-normal leading-6 sm:leading-7 text-sm sm:text-base line-clamp-2'>
+                <p className='mt-2 text-base-content/70 font-normal leading-6 text-sm line-clamp-2'>
                     {postDetailVO.preview}
                 </p>
                 {
