@@ -1,13 +1,13 @@
 import Link from "next/link"
 import {TagVO} from "@/common/model"
 
-export const PostCreateTime = ({ createTime }: { createTime: string }) => (
-    <span className='text-[13px] text-base-content/65 tabular-nums'>
+export const PostCreateTime = ({ createTime, onImage }: { createTime: string, onImage?: boolean }) => (
+    <span className={`text-[13px] tabular-nums ${onImage ? 'text-white/75' : 'text-base-content/65'}`}>
         {createTime.slice(0, 10)}
     </span>
 )
 
-export const PostCategory = ({ category }: { category: TagVO | null }) => {
+export const PostCategory = ({ category, onImage }: { category: TagVO | null, onImage?: boolean }) => {
     if (!category) {
         return null
     }
@@ -15,15 +15,18 @@ export const PostCategory = ({ category }: { category: TagVO | null }) => {
     return (
         <Link
             href={`/categories/${encodeURIComponent(category.name)}`}
-            className='relative shrink-0 rounded-md bg-secondary/10 px-1.5 py-px text-xs font-medium leading-5 tracking-wide text-secondary ring-1 ring-secondary/20
-                transition-colors hover:bg-secondary hover:text-secondary-content hover:ring-secondary'
+            className={`relative shrink-0 rounded-md px-1.5 py-px text-xs font-medium leading-5 tracking-wide transition-colors ${
+                onImage
+                    ? 'bg-white text-neutral-900 hover:bg-white/90'
+                    : 'bg-secondary/10 text-secondary ring-1 ring-secondary/20 hover:bg-secondary hover:text-secondary-content hover:ring-secondary'
+            }`}
         >
             {category.name}
         </Link>
     )
 }
 
-export const PostTagList = ({ tagList }: { tagList: TagVO[] }) => {
+export const PostTagList = ({ tagList, onImage }: { tagList: TagVO[], onImage?: boolean }) => {
     if (tagList.length === 0) {
         return null
     }
@@ -34,7 +37,11 @@ export const PostTagList = ({ tagList }: { tagList: TagVO[] }) => {
                     <Link
                         key={tag.id}
                         href={`/tags/${encodeURIComponent(tag.name)}`}
-                        className='relative rounded-md bg-base-200 px-1.5 py-px text-xs leading-5 text-base-content/70 transition-colors hover:bg-base-300/60 hover:text-base-content'
+                        className={`relative rounded-md px-1.5 py-px text-xs leading-5 transition-colors ${
+                            onImage
+                                ? 'bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm hover:bg-white/25'
+                                : 'bg-base-200 text-base-content/70 hover:bg-base-300/60 hover:text-base-content'
+                        }`}
                     >
                         #{tag.name}
                     </Link>
