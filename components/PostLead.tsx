@@ -36,7 +36,7 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
             <div className='flex flex-col px-5 py-5 sm:px-8 sm:py-7'>
                 <div className='flex items-center justify-between gap-3'>
                     <span className='flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-secondary'>
-                        <span className='h-px w-4 bg-secondary/70'/>Latest
+                        <span className='h-1 w-1 rounded-full bg-secondary'/>Latest
                     </span>
                     <PostCreateTime createTime={postDetailVO.create_time}/>
                 </div>
