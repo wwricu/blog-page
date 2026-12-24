@@ -1,7 +1,6 @@
 import {PostPreviewVO} from '@/common/model'
 import Image from 'next/image'
 import Link from 'next/link'
-import {ArrowRight} from 'lucide-react'
 import {PostCategory, PostCreateTime, PostTagList} from "@/components/PostMeta"
 
 export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO }) {
@@ -40,14 +39,11 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
                     </span>
                     <PostCreateTime createTime={postDetailVO.create_time}/>
                 </div>
-                <div>
-                    <div className='flex items-center gap-4'>
-                        <h2 className='min-w-0 flex-1 text-base-content text-xl sm:text-2xl font-bold tracking-tight leading-[1.35] line-clamp-2 transition-colors group-hover:text-primary'>
-                            {postDetailVO.title}
-                        </h2>
-                        <ArrowRight className='hidden sm:block h-[18px] w-[18px] shrink-0 stroke-[1.5] text-base-content/30 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-primary'/>
-                    </div>
-                    <p className='mt-2 text-base-content/70 font-normal leading-6 text-sm line-clamp-2'>
+                <div className='flex flex-col md:flex-row md:items-baseline md:gap-10'>
+                    <h2 className='min-w-0 text-base-content text-xl sm:text-2xl font-bold tracking-tight leading-[1.35] line-clamp-2 transition-colors group-hover:text-primary md:flex-1'>
+                        {postDetailVO.title}
+                    </h2>
+                    <p className='mt-2 text-base-content/70 font-normal leading-6 text-sm line-clamp-2 md:mt-0 md:w-2/5 md:shrink-0 md:line-clamp-3'>
                         {postDetailVO.preview}
                     </p>
                 </div>
