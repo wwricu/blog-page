@@ -14,12 +14,10 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
             ${cover?.url ? 'bg-base-200' : 'bg-neutral'} ring-1 ring-black/10 transition-shadow duration-200
             hover:shadow-[0_18px_44px_-26px_rgba(0,0,0,0.4)] xl:w-4xl`
         }>
-            {/* whole-card link; category/tag links sit above it via pointer-events-auto */}
-            <Link href={detailHref} aria-label={postDetailVO.title} className='absolute inset-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80'/>
             {
                 cover?.url ? (
                     <Image
-                        priority
+                        preload
                         fill
                         quality={80}
                         sizes='(min-width: 1280px) 896px, 100vw'
@@ -29,6 +27,8 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
                     />
                 ) : null
             }
+            {/* whole-card link sits above the cover (z-10) and below the category/tag links (z-20) */}
+            <Link href={detailHref} aria-label={postDetailVO.title} className='absolute inset-0 z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80'/>
             <div className='relative flex flex-1 flex-col justify-between text-white pointer-events-none'>
                 <div className='relative z-10 flex items-center justify-between gap-3 p-5 sm:px-8 sm:pt-8'>
                     <span className='inline-flex items-center gap-2 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-900 ring-1 ring-black/10'>
@@ -47,7 +47,7 @@ export default function PostLead({ postDetailVO }: { postDetailVO: PostPreviewVO
                     </p>
                     {
                         hasMeta ? (
-                            <div className='mt-4 flex flex-wrap items-center gap-2 pointer-events-auto'>
+                            <div className='relative z-20 mt-4 flex flex-wrap items-center gap-2 pointer-events-auto'>
                                 <PostCategory category={postDetailVO.category} onImage/>
                                 <PostTagList tagList={postDetailVO.tag_list} onImage/>
                             </div>

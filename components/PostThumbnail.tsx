@@ -4,9 +4,8 @@ import {PostResourceVO} from '@/common/model'
 export default function PostThumbnail({ cover, title, index }: { cover: PostResourceVO, title: string, index: number }) {
     if (!cover.url) return null
     return (
-        <div className='relative w-48 h-21.5 shrink-0 max-md:hidden overflow-hidden rounded-lg ring-1 ring-base-300/60'>
+        <div className='relative w-48 h-21.5 shrink-0 max-md:hidden overflow-hidden rounded-lg ring-1 ring-base-300/60 pointer-events-none'>
             <Image
-                priority={ index < 3 }
                 loading={ index < 3 ? 'eager' : 'lazy' }
                 fetchPriority={ index < 3 ? 'high' : 'auto' }
                 quality={75}
