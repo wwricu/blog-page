@@ -15,7 +15,7 @@ export default function PostCover({ url, name }: { url: string, name: string }) 
                 className='group relative block w-full cursor-zoom-in overflow-hidden p-0 text-left'
             >
                 <Image
-                    priority
+                    preload
                     quality={80}
                     width={1024}
                     height={400}
