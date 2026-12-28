@@ -13,8 +13,8 @@ export default async function PostDetailView({ postDetailVO }: { postDetailVO: P
     const cover = coverUrl ? { url: coverUrl, name: coverName ?? postDetailVO.title } : null
 
     return (
-        <div className='w-full px-2 sm:px-4 lg:px-6 mt-3 pb-4 md:mt-4 xl:px-0 xl:w-4xl'>
-            <article className='w-full overflow-hidden rounded-xl bg-base-100 ring-1 ring-base-300/70'>
+        <div className='flex flex-1 flex-col w-full px-2 sm:px-4 lg:px-6 mt-3 pb-4 md:mt-4 xl:px-0 xl:w-4xl'>
+            <article className='flex-1 w-full overflow-hidden rounded-xl bg-base-100 ring-1 ring-base-300/70'>
                 {cover ? <PostCover url={cover.url} name={cover.name}/> : null}
                 <div className='px-4 pt-6 pb-8 sm:px-8 sm:pt-9 sm:pb-12'>
                     <header className='pb-5 border-b border-base-300/70'>
