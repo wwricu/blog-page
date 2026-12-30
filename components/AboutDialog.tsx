@@ -1,10 +1,11 @@
 'use client'
 
-import {useEffect, useRef} from 'react'
+import {useEffect, useMemo, useRef} from 'react'
 import Link from 'next/link'
 import {Mail, X} from 'lucide-react'
 import {SiteVO} from '@/common/model'
 import {IconClassNames} from '@/common/common'
+import {sanitizeHtml} from '@/common/sanitize'
 import GithubIcon from '@/components/GithubIcon'
 
 type AboutDialogProps = {
@@ -15,6 +16,7 @@ type AboutDialogProps = {
 
 export default function AboutDialog({ open, onClose, site }: AboutDialogProps) {
     const dialogRef = useRef<HTMLDialogElement>(null)
+    const safeContent = useMemo(() => sanitizeHtml(site.content), [site.content])
 
     useEffect(() => {
         const dialog = dialogRef.current
@@ -41,7 +43,7 @@ export default function AboutDialog({ open, onClose, site }: AboutDialogProps) {
                 </button>
                 <div
                     className='prose prose-sm max-w-none max-h-60 overflow-y-auto px-7 pt-7 empty:hidden'
-                    dangerouslySetInnerHTML={{__html: site.content}}
+                    dangerouslySetInnerHTML={{__html: safeContent}}
                 />
                 <div className='grid grid-cols-3 divide-x divide-base-300/70 mx-7 my-5 border-y border-base-300/70'>
                     {
