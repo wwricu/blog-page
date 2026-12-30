@@ -9,14 +9,12 @@ export default async function PostView({ filter, name, index = '1' }: { filter?:
     const pageSize = 10
     const pageIndex = Number(index)
 
-    if (!Number.isSafeInteger(pageIndex) || pageIndex <= 0) {
+    if (index !== String(pageIndex) || !Number.isSafeInteger(pageIndex) || pageIndex <= 0 || pageIndex > 10000
+        || (name?.length ?? 0) > 32) {
         notFound()
     }
 
-    let decodedName = name
-    try {
-        decodedName = name ? decodeURIComponent(name) : name
-    } catch { decodedName = name }
+    const decodedName = name
 
     let category: string | undefined
     let tag: string | undefined
